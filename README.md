@@ -1,16 +1,14 @@
 # AreoNav
 
 Slope- and effort-aware walking route planning on a real NASA HiRISE digital
-terrain model of Jezero Crater, Mars. Runs entirely in the browser.
+terrain model of Jezero Crater, Mars. It runs entirely in the browser.
 
 **Live demo:** https://vajnak.github.io/areonav/
 
 ![Planner](docs/planner.png)
 
 Built for the NASA Space Apps Challenge 2026 ("Interplanetary Survival Guide")
-by V. Ajnata Kumar ([@vajnak](https://github.com/vajnak)),
-[@AarjuAgrahari](https://github.com/AarjuAgrahari) and TEAMMATE_2_NAME, then
-rebuilt as a standalone, tested project.
+then rebuilt as a standalone, tested project.
 
 ## What it does
 
