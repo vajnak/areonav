@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AreoNav · Traverse planning on HiRISE terrain, Jezero Crater</title>
+  <meta name="description" content="Slope- and effort-aware route planning on a real NASA HiRISE digital terrain model of Jezero Crater, Mars.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <strong>AreoNav</strong>
+      <span class="sub">Traverse planning on HiRISE terrain · Jezero Crater, Mars</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="map" aria-selected="true">Planner</button>
+      <button role="tab" data-tab="walk" aria-selected="false">3D view</button>
+      <a href="https://github.com/vajnak/areonav" target="_blank" rel="noopener">Source</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-map" class="split">
+      <div class="stage">
+        <canvas id="map" tabindex="0" aria-label="Terrain map. Click to place start and goal."></canvas>
+        <div class="toolbar">
+          <div class="seg" id="tools" role="group" aria-label="Placement tool">
+            <button data-tool="start" aria-pressed="true">Start</button>
+            <button data-tool="goal" aria-pressed="false">Goal</button>
+            <button data-tool="via" aria-pressed="false">Waypoint</button>
+          </div>
+          <button id="clear" class="ghost">Clear</button>
+        </div>
+        <div class="layers" id="layers" role="group" aria-label="Map layer">
+          <button data-layer="photo" aria-pressed="true">Photo</button>
+          <button data-layer="shade" aria-pressed="false">Hillshade</button>
+          <button data-layer="slope" aria-pressed="false">Slope</button>
+          <button data-layer="elev" aria-pressed="false">Elevation</button>
+        </div>
+        <div class="readout mono" id="readout">move over the map</div>
+        <div class="busy" id="busy" hidden>Planning…</div>
+        <div class="loading" id="loading">Loading terrain…</div>
+      </div>
+
+      <aside class="panel" id="panel">
+        <section>
+          <h2>Constraints</h2>
+          <label class="row">
+            <span>Maximum slope</span>
+            <output id="limitOut" class="mono">20°</output>
+          </label>
+          <input id="limit" type="range" min="6" max="24" step="1" value="20">
+          <label class="check"><input id="showBlocked" type="checkbox" checked> Highlight terrain over the limit</label>
+          <div class="row top">
+            <span>Objective</span>
+            <div class="seg" id="objective" role="group">
+              <button data-obj="effort" aria-pressed="true" title="Minimise walking energy (Minetti 2002 model)">Effort</button>
+              <button data-obj="distance" aria-pressed="false" title="Minimise surface distance">Distance</button>
+            </div>
+          </div>
+          <p class="note">The effort model is valid to ±0.45 gradient, so limits above 24° are not offered.</p>
+        </section>
+
+        <section id="results" hidden>
+          <h2>Route</h2>
+          <div id="routeMsg" class="msg" hidden></div>
+          <p class="ends mono" id="ends"></p>
+          <table class="cmp" id="cmp">
+            <thead><tr><th></th><th>Planned</th><th>Straight line</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="profileWrap">
+            <canvas id="profile" aria-label="Elevation profile along the planned route"></canvas>
+            <div class="mono profileTip" id="profileTip"></div>
+          </div>
+          <div class="ret" id="ret"></div>
+          <div class="actions">
+            <button id="dlGeo" class="ghost">Download GeoJSON</button>
+            <button id="dlCsv" class="ghost">Download profile CSV</button>
+          </div>
+        </section>
+
+        <section id="sweepSec" hidden>
+          <h2>Slope-limit sweep</h2>
+          <p class="note">Re-plans the same trip at each limit. Detour is measured against the straight line.</p>
+          <button id="sweep" class="primary">Run sweep</button>
+          <table class="sweep" id="sweepTable" hidden>
+            <thead><tr><th>Limit</th><th>Length</th><th>Detour</th><th>Effort</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section class="about">
+          <h2>About the data</h2>
+          <p id="about"></p>
+        </section>
+      </aside>
+    </section>
+
+    <section id="tab-walk" class="walk" hidden>
+      <div id="three"></div>
+      <div class="walkhud mono" id="walkhud"></div>
+      <div class="walkbar">
+        <div class="seg" id="camMode" role="group">
+          <button data-cam="walk" aria-pressed="true">Walk</button>
+          <button data-cam="orbit" aria-pressed="false">Overview</button>
+        </div>
+        <button id="follow" class="ghost">Follow route</button>
+        <span class="hint" id="walkHint"></span>
+      </div>
+      <div class="loading" id="walkEmpty" hidden>Plan a route in the Planner tab first, or look around freely.</div>
+    </section>
+  </main>
+
+  <script src="vendor/three.r128.min.js"></script>
+  <script type="module" src="src/app/main.js"></script>
+</body>
+</html>

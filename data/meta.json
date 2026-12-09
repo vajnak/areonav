@@ -1,0 +1,50 @@
+{
+  "n": 2000,
+  "cell_m": 1.0096633268711,
+  "size_m": 2019.33,
+  "elevation": {
+    "z0": -2632.5732421875,
+    "scale": 0.01,
+    "nodata": 65535,
+    "min": -2632.5732421875,
+    "max": -2506.604736328125
+  },
+  "missing_pixels": 0,
+  "crop": {
+    "x0": 1100,
+    "y0": 6300,
+    "dtm_samples": 6955,
+    "dtm_lines": 14775
+  },
+  "georef": {
+    "projection": "equirectangular, planetocentric, east-positive",
+    "body_radius_km": 3394.8398133163,
+    "corners": {
+      "nw": {
+        "lat": 18.48126561344722,
+        "lon": 77.48086227452453
+      },
+      "ne": {
+        "lat": 18.48126561344722,
+        "lon": 77.5161276850386
+      },
+      "sw": {
+        "lat": 18.44720184265699,
+        "lon": 77.48086227452453
+      },
+      "se": {
+        "lat": 18.44720184265699,
+        "lon": 77.5161276850386
+      }
+    },
+    "center": {
+      "lat": 18.464233728052108,
+      "lon": 77.49849497978155
+    }
+  },
+  "source": {
+    "dtm": "DTEEC_048842_1985_048908_1985_U01.IMG",
+    "ortho": "ESP_048842_1985_RED_C_01_ORTHO.JP2",
+    "credit": "NASA/JPL-Caltech/University of Arizona; DTM produced by USGS Astrogeology"
+  }
+}

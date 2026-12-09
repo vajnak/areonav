@@ -1,0 +1,4 @@
+node_modules/
+*.IMG
+*.JP2
+.DS_Store
