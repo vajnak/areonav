@@ -8,6 +8,7 @@ export class MapView {
     this.base = null;
     this.overlay = null;
     this.showOverlay = true;
+    this.tint = null; // CSS colour multiplied over the photo layer, or null
     this.scene = { path: null, straight: null, points: [], probe: null };
     this.view = { k: 1, x: 0, y: 0 };
     this.onClick = () => {};
@@ -89,6 +90,12 @@ export class MapView {
     if (this.base) {
       ctx.imageSmoothingEnabled = view.k < 1.5;
       ctx.drawImage(this.base, view.x, view.y, n * view.k, n * view.k);
+      if (this.tint) {
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.fillStyle = this.tint;
+        ctx.fillRect(view.x, view.y, n * view.k, n * view.k);
+        ctx.globalCompositeOperation = 'source-over';
+      }
       if (this.overlay && this.showOverlay) ctx.drawImage(this.overlay, view.x, view.y, n * view.k, n * view.k);
     }
     this.#drawScene();
@@ -112,7 +119,7 @@ export class MapView {
     if (scene.path) {
       this.#poly(scene.path);
       ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 6; ctx.stroke();
-      ctx.strokeStyle = '#ff9a5c'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.strokeStyle = '#4cc9f0'; ctx.lineWidth = 3; ctx.stroke();
     }
     if (scene.straight) {
       const { pts, over } = scene.straight;
@@ -128,7 +135,7 @@ export class MapView {
     scene.points.forEach((p, i) => {
       const [x, y] = this.toScreen(p.cell[0] + 0.5, p.cell[1] + 0.5);
       ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2);
-      ctx.fillStyle = p.kind === 'start' ? '#f4f6f8' : p.kind === 'goal' ? '#ff9a5c' : '#9fc4ff';
+      ctx.fillStyle = p.kind === 'start' ? '#f4f6f8' : p.kind === 'goal' ? '#4cc9f0' : '#ffe08a';
       ctx.fill();
       ctx.lineWidth = 2; ctx.strokeStyle = '#0d0f12'; ctx.stroke();
       ctx.fillStyle = '#0d0f12';

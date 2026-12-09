@@ -70,10 +70,10 @@ export class ProfileChart {
     ctx.beginPath();
     d.forEach((v, i) => (i ? ctx.lineTo(X(v), Y(z[i])) : ctx.moveTo(X(v), Y(z[i]))));
     ctx.lineTo(X(dMax), h - pad.b); ctx.lineTo(X(0), h - pad.b); ctx.closePath();
-    ctx.fillStyle = 'rgba(255,154,92,.14)'; ctx.fill();
+    ctx.fillStyle = 'rgba(76,201,240,.14)'; ctx.fill();
     ctx.beginPath();
     d.forEach((v, i) => (i ? ctx.lineTo(X(v), Y(z[i])) : ctx.moveTo(X(v), Y(z[i]))));
-    ctx.strokeStyle = '#ff9a5c'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.strokeStyle = '#4cc9f0'; ctx.lineWidth = 1.6; ctx.stroke();
 
     if (this.hoverIdx >= 0) {
       const x = X(d[this.hoverIdx]), y = Y(z[this.hoverIdx]);

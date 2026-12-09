@@ -9,7 +9,9 @@ const EFFORT_CAP_DEG = (Math.atan(GRADE_LIMIT) * 180) / Math.PI;
 const DEFAULT_TRIP = { start: [901, 1376], goal: [940, 780] };
 const SWEEP_LIMITS = [8, 10, 12, 14, 16, 18, 20, 24];
 
+const TINT = '#ffb27a';
 const state = {
+  tint: true,
   tool: 'start',
   start: null, goal: null, via: [],
   limit: 20, objective: 'effort', layer: 'photo',
@@ -59,10 +61,19 @@ function getLayer(name) {
   return layerCache[name];
 }
 
+function applyTint() {
+  map.tint = state.tint && state.layer === 'photo' ? TINT : null;
+  map.draw();
+  if (view3d) view3d.setTint(state.tint);
+  $('#tint').checked = $('#tint3d').checked = state.tint;
+}
+
 function setLayer(name) {
   state.layer = name;
   $$('#layers button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layer === name)));
   map.setBase(getLayer(name));
+  applyTint();
+  $('#tint').hidden = name !== 'photo';
 }
 
 let overlayCanvas = null;
@@ -317,6 +328,7 @@ async function ensure3D() {
       dem, slopes, geo, meta, ortho: orthoImg, stride: coarse ? 4 : 2,
     });
     pushRouteTo3D();
+    view3d.setTint(state.tint);
   } catch (err) {
     $('#walkEmpty').hidden = false;
     $('#walkEmpty').textContent = `3D view unavailable: ${err.message}`;
@@ -393,6 +405,9 @@ function wire() {
   $('#showBlocked').addEventListener('change', (e) => { map.showOverlay = e.target.checked; map.draw(); });
 
   profile.onProbe = (cell) => map.setScene({ probe: cell });
+  for (const id of ['#tint', '#tint3d']) {
+    $(id).addEventListener('change', (e) => { state.tint = e.target.checked; applyTint(); });
+  }
   $('#sweep').addEventListener('click', runSweep);
   $('#dlGeo').addEventListener('click', exportGeoJSON);
   $('#dlCsv').addEventListener('click', exportCSV);
@@ -433,6 +448,7 @@ function describeData() {
     `${meta.missing_pixels === 0 ? 'No missing elevation pixels in this crop.' : `${meta.missing_pixels} missing pixels are treated as impassable.`} ` +
     `Slope is Horn's 3×3 estimator. Effort uses the Minetti et al. (2002) treadmill walking model at Earth gravity, ` +
     `so it ranks routes but does not predict Mars or spacesuit consumption. ` +
+    `The photo is a greyscale single-band image; the optional warm tint is illustrative, not true colour. ` +
     `Credit: ${meta.source.credit}.`;
 }
 

@@ -40,6 +40,7 @@
           <button data-layer="slope" aria-pressed="false">Slope</button>
           <button data-layer="elev" aria-pressed="false">Elevation</button>
         </div>
+        <label class="tint" title="The photo is a greyscale single-band image. This multiplies it by a warm colour for display; it is not true colour."><input type="checkbox" id="tint" checked> Warm tint (illustrative, not true colour)</label>
         <div class="readout mono" id="readout">move over the map</div>
         <div class="busy" id="busy" hidden>Planning…</div>
         <div class="loading" id="loading">Loading terrain…</div>
@@ -109,6 +110,7 @@
           <button data-cam="orbit" aria-pressed="false">Overview</button>
         </div>
         <button id="follow" class="ghost">Follow route</button>
+        <label class="tint inline"><input type="checkbox" id="tint3d" checked> Warm tint (illustrative)</label>
         <span class="hint" id="walkHint"></span>
       </div>
       <div class="loading" id="walkEmpty" hidden>Plan a route in the Planner tab first, or look around freely.</div>

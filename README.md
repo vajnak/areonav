@@ -7,8 +7,7 @@ terrain model of Jezero Crater, Mars. It runs entirely in the browser.
 
 ![Planner](docs/planner.png)
 
-Built for the NASA Space Apps Challenge 2026 ("Interplanetary Survival Guide")
-then rebuilt as a standalone, tested project.
+Built for the NASA Space Apps Challenge 2026 ("Interplanetary Survival Guide") then rebuilt as a standalone, tested project.
 
 ## What it does
 
@@ -27,6 +26,8 @@ slope limit, and compares it with simply walking in a straight line.
   is highlighted live as you move the slider.
 - Real coordinates (planetocentric lat/lon from the PDS label) on every point.
 - Export the route as GeoJSON or the profile as CSV.
+- Display: the HiRISE photo is a greyscale single-band (RED) image. A warm tint is
+  available as a labelled, illustrative display option; it is not true colour.
 - 3D view: the photo draped on the DTM, a first-person walk, a route-following
   camera and an overview camera.
 

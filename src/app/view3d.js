@@ -90,6 +90,11 @@ export class Terrain3D {
     this.scene.add(this.terrain);
   }
 
+  /** Multiply the greyscale photo by a warm colour (display only), or restore it. */
+  setTint(on) {
+    this.terrain.material.color = on ? new THREE.Color(0xffb27a).convertSRGBToLinear() : new THREE.Color(1, 1, 1);
+  }
+
   groundY(x, z) {
     const { dem, zmin } = this;
     const v = dem.sample(x / dem.cellM, z / dem.cellM);
@@ -125,7 +130,7 @@ export class Terrain3D {
       g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
       g.setIndex(index);
       const mat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color(0xff9a5c).convertSRGBToLinear(), side: THREE.DoubleSide,
+        color: new THREE.Color(0x4cc9f0).convertSRGBToLinear(), side: THREE.DoubleSide,
         transparent: opacity < 1, opacity, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
       });
       return new THREE.Mesh(g, mat);
@@ -137,7 +142,7 @@ export class Terrain3D {
 
     for (const p of points) {
       const x = p.cell[0] * dem.cellM, z = p.cell[1] * dem.cellM, y = this.groundY(x, z);
-      const hex = p.kind === 'start' ? 0xf4f6f8 : p.kind === 'goal' ? 0xff9a5c : 0x9fc4ff;
+      const hex = p.kind === 'start' ? 0xf4f6f8 : p.kind === 'goal' ? 0x4cc9f0 : 0xffe08a;
       const color = new THREE.Color(hex).convertSRGBToLinear();
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 24, 8), new THREE.MeshBasicMaterial({ color }));
       pole.position.set(x, y + 12, z);
